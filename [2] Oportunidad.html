@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selector de Problemas Sectoriales — GÉNESIS XP</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --void:    #04040a;
+  --deep:    #08081a;
+  --mid:     #0d0d28;
+  --snow:    #f0eee8;
+  --dim:     rgba(240,238,232,0.35);
+  --dimmer:  rgba(240,238,232,0.10);
+  --gold:    #c9943a;
+  --gold2:   #e8b85a;
+  --gold3:   #f5d68a;
+  --teal:    #1a8f8f;
+  --teal2:   #22b5b5;
+  --violet:  #6b4faa;
+  --violet2: #9b7fdc;
+  --coral:   #c0452a;
+  --coral2:  #e06040;
+  --green:   #2a7a4a;
+  --green2:  #3ab068;
+  --rose:    #a03060;
+  --rose2:   #d06090;
+  --slate:   #3060a0;
+  --slate2:  #5090d0;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--snow);
+  font-family: 'DM Mono', monospace;
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+#cosmos {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 0 2rem;
+}
+
+.hero-eyebrow {
+  font-size: .58rem;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  animation: fadeIn 1.5s ease both;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 300;
+  letter-spacing: -.02em;
+  line-height: .95;
+  margin-bottom: 1.5rem;
+  animation: fadeIn 1.5s ease .2s both;
+}
+.hero-title em { color: var(--gold3); font-style: italic; }
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(.95rem, 2.2vw, 1.25rem);
+  color: var(--dim);
+  max-width: 700px;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  animation: fadeIn 1.5s ease .4s both;
+}
+
+/* ── PROGRESS INDICATOR ── */
+.progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0 3rem;
+  animation: fadeIn 1.5s ease .6s both;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .75rem;
+  color: var(--dim);
+  transition: all .3s;
+}
+
+.progress-step.active {
+  color: var(--gold2);
+}
+
+.progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dimmer);
+  transition: all .3s;
+}
+
+.progress-step.active .progress-dot {
+  background: var(--gold2);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+.progress-step.completed .progress-dot {
+  background: var(--green2);
+}
+
+.progress-line {
+  width: 40px;
+  height: 1px;
+  background: var(--dimmer);
+}
+
+/* ── SECTION ── */
+.section {
+  margin: 3rem 0;
+  animation: fadeIn 1.5s ease both;
+}
+
+.sec-kicker {
+  font-size: .55rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.sec-title em { color: var(--gold2); font-style: italic; }
+
+.sec-body {
+  color: var(--dim);
+  font-size: .92rem;
+  line-height: 1.7;
+  max-width: 720px;
+  margin-bottom: 2rem;
+}
+
+/* ── SECTORS QUICK SELECT ── */
+.sectors-quick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--dimmer);
+  border: 1px solid var(--dimmer);
+  margin-bottom: 3rem;
+}
+
+.sector-quick-btn {
+  background: var(--void);
+  padding: 1.2rem 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all .3s;
+  text-align: center;
+  color: var(--snow);
+  font-family: 'DM Mono', monospace;
+  font-size: .8rem;
+  position: relative;
+}
+
+.sector-quick-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  transition: all .3s;
+}
+
+.sector-quick-btn:hover {
+  background: rgba(240,238,232,.04);
+}
+
+.sector-quick-btn:hover::before {
+  background: var(--gold);
+  height: 3px;
+}
+
+.sector-quick-btn.active {
+  background: var(--mid);
+}
+
+.sector-quick-btn.active::before {
+  background: var(--gold2);
+  height: 3px;
+}
+
+.sector-emoji-small {
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: .5rem;
+}
+
+/* ── SELECTED SECTOR HEADER ── */
+.selected-sector-header {
+  display: none;
+  background: linear-gradient(135deg, var(--deep) 0%, var(--mid) 100%);
+  border: 1px solid var(--dimmer);
+  padding: 2rem;
+  border-radius: 4px;
+  margin-bottom: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  animation: slideUp .5s ease both;
+}
+
+.selected-sector-header.active {
+  display: block;
+}
+
+.selected-sector-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold2) 50%, var(--gold3) 100%);
+}
+
+.selected-sector-emoji {
+  font-size: 2.5rem;
+  margin-bottom: .8rem;
+}
+
+.selected-sector-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: .8rem;
+}
+
+.selected-sector-tag {
+  color: var(--gold2);
+  font-size: .82rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* ── COMPONENTS GRID ── */
+.components-grid {
+  display: none;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.components-grid.active {
+  display: grid;
+  animation: slideUp .6s ease both;
+}
+
+.component-card {
+  background: var(--deep);
+  border: 1px solid var(--dimmer);
+  border-radius: 4px;
+  padding: 1.8rem;
+  transition: all .3s;
+  cursor: pointer;
+  position: relative;
+}
+
+.component-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: transparent;
+  transition: all .3s;
+}
+
+.component-card:hover {
+  border-color: rgba(240,238,232,.15);
+  transform: translateY(-2px);
+}
+
+.component-card.service::before { background: var(--teal); }
+.component-card.input::before { background: var(--coral); }
+.component-card.infrastructure::before { background: var(--violet); }
+
+.component-card:hover::before {
+  height: 4px;
+}
+
+.component-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.component-icon {
+  font-size: 2rem;
+}
+
+.component-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--snow);
+  flex: 1;
+}
+
+.component-label {
+  font-size: .6rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: .35rem .7rem;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+.component-card.service .component-label {
+  background: rgba(26, 143, 143, 0.2);
+  color: var(--teal2);
+  border: 1px solid var(--teal);
+}
+
+.component-card.input .component-label {
+  background: rgba(192, 69, 42, 0.2);
+  color: var(--coral2);
+  border: 1px solid var(--coral);
+}
+
+.component-card.infrastructure .component-label {
+  background: rgba(107, 79, 170, 0.2);
+  color: var(--violet2);
+  border: 1px solid var(--violet);
+}
+
+.component-description {
+  color: var(--dim);
+  font-size: .88rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.problems-preview {
+  margin-bottom: 1rem;
+}
+
+.problems-preview-title {
+  font-size: .75rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .8rem;
+}
+
+.problem-tag {
+  display: inline-block;
+  font-size: .75rem;
+  padding: .4rem .8rem;
+  margin: .3rem .3rem 0 0;
+  background: var(--void);
+  border: 1px solid var(--dimmer);
+  border-radius: 3px;
+  color: var(--dim);
+  transition: all .3s;
+}
+
+.component-card:hover .problem-tag {
+  border-color: rgba(240,238,232,.2);
+  color: var(--snow);
+}
+
+/* ── PROBLEMS MODAL ── */
+.problems-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 4, 10, 0.95);
+  z-index: 100;
+  padding: 2rem;
+  overflow-y: auto;
+  animation: fadeIn .3s ease both;
+}
+
+.problems-modal.active {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.problems-modal-content {
+  background: var(--deep);
+  border: 1px solid var(--dimmer);
+  border-radius: 4px;
+  max-width: 900px;
+  width: 100%;
+  margin: 2rem auto;
+  position: relative;
+  animation: slideUp .4s ease both;
+}
+
+.problems-modal-header {
+  padding: 2rem;
+  border-bottom: 1px solid var(--dimmer);
+  position: relative;
+}
+
+.problems-modal-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.problems-modal.service .problems-modal-header::before { background: var(--teal); }
+.problems-modal.input .problems-modal-header::before { background: var(--coral); }
+.problems-modal.infrastructure .problems-modal-header::before { background: var(--violet); }
+
+.close-modal {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: transparent;
+  border: 1px solid var(--dimmer);
+  color: var(--snow);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .3s;
+}
+
+.close-modal:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.modal-component-icon {
+  font-size: 2.5rem;
+  margin-bottom: .8rem;
+}
+
+.modal-component-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: .5rem;
+}
+
+.modal-component-sector {
+  color: var(--gold2);
+  font-size: .85rem;
+  margin-bottom: 1rem;
+}
+
+.modal-component-description {
+  color: var(--dim);
+  font-size: .92rem;
+  line-height: 1.7;
+}
+
+.problems-modal-body {
+  padding: 2rem;
+}
+
+.problems-section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  color: var(--gold2);
+}
+
+.problems-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.problem-card {
+  background: var(--void);
+  border: 1px solid var(--dimmer);
+  border-left: 3px solid var(--dimmer);
+  padding: 1.5rem;
+  border-radius: 3px;
+  transition: all .3s;
+  cursor: pointer;
+}
+
+.problem-card:hover {
+  border-left-color: var(--gold);
+  background: rgba(240,238,232,.02);
+}
+
+.problems-modal.service .problem-card:hover { border-left-color: var(--teal2); }
+.problems-modal.input .problem-card:hover { border-left-color: var(--coral2); }
+.problems-modal.infrastructure .problem-card:hover { border-left-color: var(--violet2); }
+
+.problem-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: .6rem;
+  color: var(--snow);
+}
+
+.problem-description {
+  color: var(--dim);
+  font-size: .88rem;
+  line-height: 1.6;
+  margin-bottom: .8rem;
+}
+
+.problem-impact {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .75rem;
+  color: var(--gold);
+}
+
+.impact-indicator {
+  display: flex;
+  gap: 2px;
+}
+
+.impact-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dimmer);
+}
+
+.impact-dot.filled {
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
+}
+
+/* ── SELECTION CONFIRMATION ── */
+.selection-panel {
+  display: none;
+  background: linear-gradient(135deg, var(--deep) 0%, var(--mid) 100%);
+  border: 1px solid var(--gold);
+  padding: 2rem;
+  border-radius: 4px;
+  margin-top: 3rem;
+  text-align: center;
+  animation: slideUp .5s ease both;
+}
+
+.selection-panel.active {
+  display: block;
+}
+
+.selection-panel-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  color: var(--gold2);
+}
+
+.selection-panel-subtitle {
+  color: var(--dim);
+  font-size: .92rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.selected-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.selected-item {
+  background: var(--void);
+  border: 1px solid var(--dimmer);
+  padding: .8rem 1.2rem;
+  border-radius: 3px;
+  font-size: .85rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.selected-item-icon {
+  font-size: 1.2rem;
+}
+
+.confirm-btn {
+  background: var(--gold);
+  color: var(--void);
+  border: none;
+  padding: 1rem 2.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: .9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all .3s;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.confirm-btn:hover {
+  background: var(--gold2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(201, 148, 58, 0.3);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .wrap { padding: 0 1.5rem 3rem; }
+  .sectors-quick { grid-template-columns: repeat(2, 1fr); }
+  .components-grid { grid-template-columns: 1fr; }
+  .progress-bar { flex-wrap: wrap; }
+  .problems-modal { padding: 1rem; }
+  .problems-modal-content { margin: 1rem auto; }
+}
+
+canvas {
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<canvas id="cosmos"></canvas>
+
+<div class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">GÉNESIS XP · Módulo de Exploración — Paso 2</div>
+    <h1 class="hero-title">Identifica tu <em>Problema</em></h1>
+    <p class="hero-subtitle">
+      Cada problema no resuelto es una oportunidad esperando la consciencia correcta. <em>Selecciona tu sector y descubre qué problemas necesitan tu singularidad.</em>
+    </p>
+  </section>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar">
+    <div class="progress-step completed">
+      <span class="progress-dot"></span>
+      <span>Contexto</span>
+    </div>
+    <div class="progress-line"></div>
+    <div class="progress-step active">
+      <span class="progress-dot"></span>
+      <span>Sector & Problema</span>
+    </div>
+    <div class="progress-line"></div>
+    <div class="progress-step">
+      <span class="progress-dot"></span>
+      <span>Propuesta</span>
+    </div>
+    <div class="progress-line"></div>
+    <div class="progress-step">
+      <span class="progress-dot"></span>
+      <span>Transformación</span>
+    </div>
+  </div>
+
+  <!-- SECTION INTRO -->
+  <section class="section">
+    <div class="sec-kicker">01 · Selecciona tu ecosistema</div>
+    <h2 class="sec-title">¿En qué sector del GDP <em>encontrarás tu propósito?</em></h2>
+    <p class="sec-body">
+      Cada uno de los 10 sectores tiene miles de problemas sin resolver. Elige el sector que resuena con tu consciencia y explora los componentes donde tu singularidad puede hacer la diferencia.
+    </p>
+  </section>
+
+  <!-- QUICK SECTOR SELECTOR -->
+  <div class="sectors-quick" id="sectorsQuick"></div>
+
+  <!-- SELECTED SECTOR HEADER -->
+  <div class="selected-sector-header" id="selectedSectorHeader">
+    <div class="selected-sector-emoji" id="selectedSectorEmoji"></div>
+    <h2 class="selected-sector-title" id="selectedSectorTitle"></h2>
+    <div class="selected-sector-tag" id="selectedSectorTag"></div>
+  </div>
+
+  <!-- SECTION COMPONENTS -->
+  <section class="section">
+    <div class="sec-kicker">02 · Explora los componentes</div>
+    <h2 class="sec-title">Tres dimensiones, <em>infinitos problemas</em></h2>
+    <p class="sec-body">
+      Cada sector tiene servicios, insumos e infraestructura. Cada dimensión tiene problemas específicos que nadie ha resuelto completamente. Haz clic en un componente para explorar sus problemas no resueltos.
+    </p>
+  </section>
+
+  <!-- COMPONENTS GRID -->
+  <div class="components-grid" id="componentsGrid"></div>
+
+  <!-- SELECTION CONFIRMATION -->
+  <div class="selection-panel" id="selectionPanel">
+    <h3 class="selection-panel-title">Tu ecosistema está tomando forma</h3>
+    <p class="selection-panel-subtitle">
+      Has identificado un sector y problemas específicos dentro de sus componentes. Este es el punto de partida para construir tu proyecto de vida diferenciado.
+    </p>
+    <div class="selected-items" id="selectedItems"></div>
+    <button class="confirm-btn" onclick="confirmSelection()">Continuar al Módulo Cria →</button>
+  </div>
+
+</div>
+
+<!-- PROBLEMS MODAL -->
+<div class="problems-modal" id="problemsModal">
+  <div class="problems-modal-content">
+    <div class="problems-modal-header">
+      <button class="close-modal" onclick="closeModal()">×</button>
+      <div class="modal-component-icon" id="modalComponentIcon"></div>
+      <h2 class="modal-component-title" id="modalComponentTitle"></h2>
+      <div class="modal-component-sector" id="modalComponentSector"></div>
+      <p class="modal-component-description" id="modalComponentDescription"></p>
+    </div>
+    <div class="problems-modal-body">
+      <h3 class="problems-section-title">Problemas no resueltos en este componente</h3>
+      <div class="problems-list" id="problemsList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STARFIELD ANIMATION ──
+const canvas = document.getElementById('cosmos');
+const ctx = canvas.getContext('2d');
+let w, h, stars = [];
+
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+
+function Star() {
+  this.x = Math.random() * w;
+  this.y = Math.random() * h;
+  this.z = Math.random() * 1000;
+}
+
+Star.prototype.update = function() {
+  this.z -= 0.5;
+  if (this.z <= 0) {
+    this.z = 1000;
+    this.x = Math.random() * w;
+    this.y = Math.random() * h;
+  }
+};
+
+Star.prototype.draw = function() {
+  const x = (this.x - w / 2) * (1000 / this.z) + w / 2;
+  const y = (this.y - h / 2) * (1000 / this.z) + h / 2;
+  const s = (1000 - this.z) / 1000;
+  const size = s * 2;
+  const opacity = s * 0.4;
+  ctx.fillStyle = `rgba(240, 238, 232, ${opacity})`;
+  ctx.beginPath();
+  ctx.arc(x, y, size, 0, Math.PI * 2);
+  ctx.fill();
+};
+
+function init() {
+  resize();
+  for (let i = 0; i < 300; i++) {
+    stars.push(new Star());
+  }
+}
+
+function animate() {
+  ctx.fillStyle = 'rgba(4, 4, 10, 0.1)';
+  ctx.fillRect(0, 0, w, h);
+  stars.forEach(star => {
+    star.update();
+    star.draw();
+  });
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize', resize);
+init();
+animate();
+
+// ── SECTORS DATA WITH PROBLEMS ──
+const sectorsData = [
+  {
+    id: 1,
+    emoji: '🌾',
+    name: 'Alimentos & Nutrientes',
+    tag: 'Seguridad alimentaria · Agroindústria · Nutrición',
+    components: [
+      {
+        type: 'service',
+        icon: '🤝',
+        title: 'Servicios',
+        label: 'Intangibles',
+        description: 'Restaurantes, catering, consultoría nutricional, distribución',
+        problemsPreview: ['Desperdicio alimentario', 'Acceso nutricional', 'Trazabilidad'],
+        problems: [
+          { title: 'Desperdicio alimentario global', description: 'Un tercio de los alimentos producidos se desperdicia mientras millones pasan hambre. Falta coordinación entre producción, distribución y consumo.', impact: 5 },
+          { title: 'Desnutrición infantil en países en desarrollo', description: 'Millones de niños carecen de acceso a nutrición adecuada pese a existir el conocimiento y recursos globales.', impact: 5 },
+          { title: 'Certificación de calidad inaccesible para pequeños productores', description: 'Los estándares ISO y HACCP son prohibitivamente caros para agricultores pequeños, excluyéndolos del mercado.', impact: 4 },
+          { title: 'Trazabilidad alimentaria fragmentada', description: 'No existe un sistema universal para rastrear alimentos desde origen hasta consumidor, dificultando la seguridad.', impact: 4 },
+          { title: 'Consultoría nutricional costosa y elitista', description: 'La asesoría dietética personalizada es inaccesible para la mayoría de la población mundial.', impact: 3 }
+        ]
+      },
+      {
+        type: 'input',
+        icon: '🧃',
+        title: 'Insumos',
+        label: 'Consumibles',
+        description: 'Alimentos frescos, procesados, bebidas, suplementos, empaques',
+        problemsPreview: ['Empaque sostenible', 'Conservación', 'Aditivos'],
+        problems: [
+          { title: 'Empaques plásticos no biodegradables', description: 'La industria alimentaria genera toneladas de residuos plásticos sin alternativas viables y económicas.', impact: 5 },
+          { title: 'Conservación sin cadena de frío', description: 'Millones de toneladas de alimentos perecederos se pierden por falta de refrigeración en zonas rurales.', impact: 5 },
+          { title: 'Aditivos alimentarios de dudosa seguridad', description: 'Muchos conservantes y colorantes carecen de estudios longitudinales sobre efectos en salud humana.', impact: 4 },
+          { title: 'Suplementos nutricionales sin regulación efectiva', description: 'El mercado de vitaminas y suplementos tiene poca supervisión y calidad inconsistente.', impact: 3 },
+          { title: 'Ingredientes alergénicos mal etiquetados', description: 'Falta estandarización global en etiquetado de alérgenos, poniendo en riesgo a millones.', impact: 4 }
+        ]
+      },
+      {
+        type: 'infrastructure',
+        icon: '🏗️',
+        title: 'Infraestructura',
+        label: 'Permanente',
+        description: 'Maquinaria industrial, líneas de producción, plantas procesadoras',
+        problemsPreview: ['Automatización', 'Eficiencia energética', 'Mantenimiento'],
+        problems: [
+          { title: 'Equipos industriales ineficientes energéticamente', description: 'La mayoría de plantas procesadoras usan maquinaria antigua con alto consumo energético.', impact: 4 },
+          { title: 'Falta de automatización en agricultura familiar', description: 'Pequeños agricultores no pueden acceder a tecnología de precisión por costos prohibitivos.', impact: 4 },
+          { title: 'Refrigeración industrial con gases contaminantes', description: 'Los sistemas de frío industrial usan refrigerantes que dañan la capa de ozono.', impact: 5 },
+          { title: 'Silos y almacenamiento propensos a plagas', description: 'Se pierden millones de toneladas de granos por infestaciones en almacenamiento.', impact: 4 },
+          { title: 'Líneas de producción inflexibles', description: 'La maquinaria actual no permite adaptarse rápidamente a cambios de demanda o productos.', impact: 3 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 2,
+    emoji: '🩺',
+    name: 'Salud & Farmacéutica',
+    tag: 'Medicina · Diagnóstico · Bem-estar',
+    components: [
+      {
+        type: 'service',
+        icon: '🤝',
+        title: 'Servicios',
+        label: 'Intangibles',
+        description: 'Atención médica, telemedicina, diagnóstico, rehabilitación',
+        problemsPreview: ['Acceso desigual', 'Listas de espera', 'Costos'],
+        problems: [
+          { title: 'Desigualdad en acceso a atención médica', description: 'Miles de millones de personas carecen de acceso a servicios de salud básicos por geografía o economía.', impact: 5 },
+          { title: 'Listas de espera insostenibles', description: 'En muchos países, esperar meses por cirugías o especialistas es la norma, agravando condiciones.', impact: 5 },
+          { title: 'Telemedicina sin regulación clara', description: 'Falta marco legal unificado para práctica médica remota transfronteriza.', impact: 4 },
+          { title: 'Salud mental estigmatizada y desatendida', description: 'La atención psiquiátrica sigue siendo tabú en muchas culturas y carece de cobertura.', impact: 5 },
+          { title: 'Ensayos clínicos sesgados demográficamente', description: 'La mayoría de estudios farmacéuticos se hacen con población occidental, excluyendo diversidad genética.', impact: 4 }
+        ]
+      },
+      {
+        type: 'input',
+        icon: '🧃',
+        title: 'Insumos',
+        label: 'Consumibles',
+        description: 'Medicamentos, vacunas, material desechable, reactivos',
+        problemsPreview: ['Precios medicamentos', 'Resistencia antibiótica', 'Desabasto'],
+        problems: [
+          { title: 'Precios prohibitivos de medicamentos', description: 'Millones no pueden pagar tratamientos esenciales mientras patentes limitan producción genérica.', impact: 5 },
+          { title: 'Resistencia antibiótica creciente', description: 'El uso indiscriminado de antibióticos está creando superbacterias resistentes a tratamientos.', impact: 5 },
+          { title: 'Desabasto de vacunas en zonas remotas', description: 'La cadena de frío y logística impiden que vacunas lleguen a poblaciones rurales.', impact: 5 },
+          { title: 'Material desechable contaminante', description: 'Hospitales generan toneladas de residuos plásticos sin alternativas sostenibles viables.', impact: 4 },
+          { title: 'Falsificación de medicamentos', description: 'Hasta 10% de medicamentos en países en desarrollo son falsificados, causando muertes evitables.', impact: 5 }
+        ]
+      },
+      {
+        type: 'infrastructure',
+        icon: '🏗️',
+        title: 'Infraestructura',
+        label: 'Permanente',
+        description: 'Equipos diagnóstico, quirúrgicos, hospitales, ambulancias',
+        problemsPreview: ['Obsolescencia', 'Mantenimiento', 'Distribución'],
+        problems: [
+          { title: 'Equipos de diagnóstico obsoletos', description: 'Muchos hospitales usan resonancias y tomógrafos de generaciones pasadas con menor precisión.', impact: 4 },
+          { title: 'Falta de ambulancias en zonas rurales', description: 'Millones de personas están a más de 1 hora de servicio de emergencia médica.', impact: 5 },
+          { title: 'Hospitales sin sistemas digitales integrados', description: 'Falta interoperabilidad entre historias clínicas electrónicas de diferentes instituciones.', impact: 4 },
+          { title: 'Mantenimiento de equipos médicos precario', description: 'Muchos países carecen de técnicos certificados para reparar equipos sofisticados.', impact: 4 },
+          { title: 'Infraestructura hospitalaria colapsada', description: 'Hospitales públicos operan sobre capacidad sin expansión ni modernización.', impact: 5 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 3,
+    emoji: '🏙️',
+    name: 'Vivienda & Servicios Públicos',
+    tag: 'Água · Energia · Saneamento',
+    components: [
+      {
+        type: 'service',
+        icon: '🤝',
+        title: 'Servicios',
+        label: 'Intangibles',
+        description: 'Suministro agua, electricidad, gestión residuos, mantenimiento',
+        problemsPreview: ['Agua potable', 'Cortes energía', 'Reciclaje'],
+        problems: [
+          { title: 'Acceso universal a agua potable', description: '2 mil millones de personas carecen de agua potable segura en sus hogares.', impact: 5 },
+          { title: 'Cortes de electricidad frecuentes', description: 'Muchas ciudades sufren apagones diarios afectando economía y calidad de vida.', impact: 4 },
+          { title: 'Gestión de residuos ineficiente', description: 'Menos del 20% de residuos globales se recicla efectivamente, colapsando vertederos.', impact: 5 },
+          { title: 'Mantenimiento reactivo vs preventivo', description: 'La mayoría de infraestructura se repara tras fallar en vez de prevenir problemas.', impact: 4 },
+          { title: 'Tratamiento de aguas residuales inadecuado', description: 'Más del 80% de aguas residuales se vierte sin tratamiento adecuado.', impact: 5 }
+        ]
+      },
+      {
+        type: 'input',
+        icon: '🧃',
+        title: 'Insumos',
+        label: 'Consumibles',
+        description: 'Agua, electricidad, gas, productos limpieza, materiales construcción',
+        problemsPreview: ['Consumo excesivo', 'Precios volátiles', 'Productos tóxicos'],
+        problems: [
+          { title: 'Consumo de agua per cápita insostenible', description: 'El uso residencial de agua en ciudades supera la capacidad de recarga de acuíferos.', impact: 5 },
+          { title: 'Volatilidad en precios de energía', description: 'Fluctuaciones impredecibles en tarifas eléctricas afectan presupuestos familiares.', impact: 4 },
+          { title: 'Productos de limpieza tóxicos', description: 'Muchos químicos de limpieza doméstica contaminan agua sin alternativas económicas.', impact: 3 },
+          { title: 'Combustibles fósiles para calefacción', description: 'Millones dependen de gas y carbón para calentar hogares sin alternativas viables.', impact: 4 },
+          { title: 'Desperdicio de materiales de construcción', description: 'Hasta 30% de materiales en obras se desperdicia por mala planificación.', impact: 4 }
+        ]
+      },
+      {
+        type: 'infrastructure',
+        icon: '🏗️',
+        title: 'Infraestructura',
+        label: 'Permanente',
+        description: 'Redes eléctricas, plantas tratamiento, edificios, sistemas energía',
+        problemsPreview: ['Redes antiguas', 'Fugas', 'Eficiencia'],
+        problems: [
+          { title: 'Redes eléctricas anticuadas y vulnerables', description: 'Infraestructura de décadas es propensa a fallos y no soporta energías renovables.', impact: 5 },
+          { title: 'Fugas en sistemas de agua potable', description: 'Hasta 50% del agua tratada se pierde en fugas antes de llegar a hogares.', impact: 5 },
+          { title: 'Edificios con pésima eficiencia energética', description: 'La mayoría de construcciones carecen de aislamiento térmico adecuado.', impact: 4 },
+          { title: 'Plantas de tratamiento a capacidad límite', description: 'Infraestructura de saneamiento no ha crecido al ritmo de la urbanización.', impact: 5 },
+          { title: 'Falta integración de energías renovables', description: 'Redes eléctricas actuales no están diseñadas para solar y eólica distribuida.', impact: 4 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 4,
+    emoji: '📚',
+    name: 'Educación & Profesiones',
+    tag: 'Formação · E-learning · Pesquisa',
+    components: [
+      {
+        type: 'service',
+        icon: '🤝',
+        title: 'Servicios',
+        label: 'Intangibles',
+        description: 'Educación primaria/superior, e-learning, capacitación, tutoría',
+        problemsPreview: ['Calidad educativa', 'Acceso digital', 'Relevancia'],
+        problems: [
+          { title: 'Desconexión entre educación y mundo laboral', description: 'Millones de graduados carecen de habilidades que el mercado demanda.', impact: 5 },
+          { title: 'Acceso desigual a educación de calidad', description: 'La educación de élite está reservada para quienes pueden pagarla.', impact: 5 },
+          { title: 'Plataformas e-learning sin pedagogía efectiva', description: 'Muchos cursos online tienen tasas de abandono superiores al 90%.', impact: 4 },
+          { title: 'Certificaciones profesionales fragmentadas', description: 'No existe reconocimiento universal de competencias entre países.', impact: 4 },
+          { title: 'Investigación académica desconectada de aplicación', description: 'La mayoría de papers nunca se traducen en soluciones reales.', impact: 4 }
+        ]
+      },
+      {
+        type: 'input',
+        icon: '🧃',
+        title: 'Insumos',
+        label: 'Consumibles',
+        description: 'Libros, material didáctico, licencias software, papelería',
+        problemsPreview: ['Libros caros', 'Software obsoleto', 'Suscripciones'],
+        problems: [
+          { title: 'Libros de texto prohibitivamente caros', description: 'Estudiantes gastan miles en libros que usarán un semestre.', impact: 4 },
+          { title: 'Software educativo con licencias restrictivas', description: 'Herramientas esenciales para aprendizaje son inaccesibles por costos.', impact: 4 },
+          { title: 'Material didáctico no adaptado a contextos locales', description: 'Contenidos educativos ignoran realidades culturales y geográficas.', impact: 4 },
+          { title: 'Suscripciones académicas monopolizadas', description: 'Unas pocas editoriales controlan acceso a conocimiento científico.', impact: 4 },
+          { title: 'Desperdicio de material escolar', description: 'Toneladas de papelería y útiles se desechan cada año sin reciclaje.', impact: 3 }
+        ]
+      },
+      {
+        type: 'infrastructure',
+        icon: '🏗️',
+        title: 'Infraestructura',
+        label: 'Permanente',
+        description: 'Escuelas, universidades, laboratorios, computadoras, bibliotecas',
+        problemsPreview: ['Escuelas deterioradas', 'Tecnología', 'Laboratorios'],
+        problems: [
+          { title: 'Infraestructura escolar en deterioro', description: 'Millones de estudiantes aprenden en edificios sin condiciones mínimas.', impact: 5 },
+          { title: 'Brecha digital en acceso a computadoras', description: 'Mayoría de escuelas públicas carece de equipos informáticos funcionales.', impact: 5 },
+          { title: 'Laboratorios científicos sin equipamiento', description: 'Estudiantes aprenden ciencia sin poder hacer experimentos prácticos.', impact: 4 },
+          { title: 'Bibliotecas desactualizadas y subutilizadas', description: 'Acervos físicos obsoletos compiten con información digital gratuita.', impact: 3 },
+          { title: 'Sistemas LMS fragmentados e incompatibles', description: 'Cada institución usa plataformas diferentes sin interoperabilidad.', impact: 4 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 5,
+    emoji: '✈️',
+    name: 'Transporte & Logística',
+    tag: 'Mobilidade · Carga · Conectividad',
+    components: [
+      {
+        type: 'service',
+        icon: '🤝',
+        title: 'Servicios',
+        label: 'Intangibles',
+        description: 'Transporte pasajeros, carga, aerolíneas, logística, mensajería',
+        problemsPreview: ['Congestión', 'Última milla', 'Coordinación'],
+        problems: [
+          { title: 'Congestión urbana insostenible', description: 'Ciudades pierden miles de millones en productividad por tráfico.', impact: 5 },
+          { title: 'Logística de última milla ineficiente', description: 'El tramo final de entrega es el más costoso y contaminante.', impact: 4 },
+          { title: 'Falta de coordinación intermodal', description: 'Transferir entre tren, bus, avión es caótico por sistemas desconectados.', impact: 4 },
+          { title: 'Transporte público insuficiente y poco confiable', description: 'Mayoría de ciudades no tiene alternativa viable al auto privado.', impact: 5 },
+          { title: 'Control de tráfico aéreo saturado', description: 'Aeropuertos principales operan al límite causando retrasos en cascada.', impact: 4 }
+        ]
+      },
+      {
+        type: 'input',
+        icon: '🧃',
+        title: 'Insumos',
+        label: 'Consumibles',
+        description: 'Combustibles, lubricantes, neumáticos, repuestos, peajes',
+        problemsPreview: ['Combustibles fósiles', 'Neumáticos', 'Repuestos'],
+        problems: [
+          { title: 'Dependencia de combustibles fósiles', description: 'Transporte global depende 95% de petróleo sin alternativas escalables.', impact: 5 },
+          { title: 'Neumáticos sin reciclaje efectivo', description: 'Miles de millones de llantas usadas terminan en vertederos o incineradas.', impact: 4 },
+          { title: 'Repuestos originales prohibitivamente caros', description: 'Monopolios de fabricantes impiden reparaciones económicas.', impact: 4 },
+          { title: 'Lubricantes contaminantes', description: 'Aceites y grasas para vehículos contaminan suelos y agua al desecharse.', impact: 4 },
+          { title: 'Sistemas de peaje fragmentados', description: 'Cada autopista tiene su método de pago sin interoperabilidad.', impact: 3 }
+        ]
+      },
+      {
+        type: 'infrastructure',
+        icon: '🏗️',
+        title: 'Infraestructura',
+        label: 'Permanente',
+        description: 'Vehículos, aeronaves, trenes, buques, carreteras, aeropuertos',
+        problemsPreview: ['Carreteras', 'Aeropuertos', 'Electrificación'],
+        problems: [
+          { title: 'Infraestructura vial colapsada', description: 'Puentes, túneles y carreteras envejecen sin mantenimiento adecuado.', impact: 5 },
+          { title: 'Aeropuertos en ciudades pequeñas inviables', description: 'Millones carecen de acceso aéreo por costos de infraestructura.', impact: 4 },
+          { title: 'Electrificación de transporte lenta', description: 'Falta de estaciones de recarga y baterías caras frenan adopción.', impact: 5 },
+          { title: 'Puertos marítimos congestionados', description: 'Comercio global sufre por cuellos de botella en terminales.', impact: 4 },
+          { title: 'Señalización y control de tráfico obsoleto', description: 'Mayoría de ciudades usa semáforos sin inteligencia adaptativa.', impact: 4 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 6,
+    emoji: '⚡',
+    name: 'Energía & Petróleo',
+    tag: 'Extração · Renováveis · Distribuição',
+    components: [
+      {
+        type: 'service',
+        icon: '🤝',
+        title: 'Servicios',
+        label: 'Intangibles',
+        description: 'Exploración, refinación, generación, distribución, trading',
+        problemsPreview: ['Transición', 'Intermitencia', 'Subsidios'],
+        problems: [
+          { title: 'Transición energética demasiado lenta', description: 'Ritmo actual de adopción renovable no cumplirá metas climáticas.', impact: 5 },
+          { title: 'Intermitencia de renovables sin solución', description: 'Solar y eólica generan cuando hay sol/viento, no cuando se necesita.', impact: 5 },
+          { title: 'Subsidios distorsionan mercados energéticos', description: 'Gobiernos subsidian fósiles y renovables creando ineficiencias.', impact: 4 },
+          { title: 'Exploración petrolera en declive', description: 'Falta inversión en nuevos yacimientos amenaza suministro futuro.', impact: 4 },
+          { title: 'Mercados energéticos opacos', description: 'Trading de commodities carece de transparencia y favorece especulación.', impact: 4 }
+        ]
+      },
+      {
+        type: 'input',
+        icon: '🧃',
+        title: 'Insumos',
+        label: 'Consumibles',
+        description: 'Gasolina, diésel, gas natural, petróleo crudo, carbón, electricidad',
+        problemsPreview: ['Volatilidad precios', 'Carbón', 'Petroquímicos'],
+        problems: [
+          { title: 'Volatilidad extrema en precios del petróleo', description: 'Fluctuaciones afectan economías completas sin mecanismos estabilizadores.', impact: 5 },
+          { title: 'Carbón sigue siendo energía primaria', description: 'Billones se invierten en plantas de carbón nuevas pese a crisis climática.', impact: 5 },
+          { title: 'Gas natural con fugas de metano', description: 'Infraestructura de gas pierde metano, un GEI 80 veces más potente que CO2.', impact: 5 },
+          { title: 'Petroquímicos sin alternativas', description: 'Industria química depende de petróleo sin sustitutos escalables.', impact: 4 },
+          { title: 'Electricidad de red con pérdidas masivas', description: 'Hasta 30% de electricidad generada se pierde en transmisión.', impact: 4 }
+        ]
+      },
+      {
+        type: 'infrastructure',
+        icon: '🏗️',
+        title: 'Infraestructura',
+        label: 'Permanente',
+        description: 'Plataformas extracción, refinerías, plantas generación, redes',
+        problemsPreview: ['Redes antiguas', 'Almacenamiento', 'Refinerías'],
+        problems: [
+          { title: 'Redes eléctricas no diseñadas para renovables', description: 'Infraestructura actual no maneja generación distribuida variable.', impact: 5 },
+          { title: 'Almacenamiento de energía prohibitivamente caro', description: 'Baterías a escala grid son inviables económicamente aún.', impact: 5 },
+          { title: 'Refinerías operando bajo capacidad', description: 'Inversión en refinación se ha estancado creando cuellos de botella.', impact: 4 },
+          { title: 'Parques eólicos sin conexión a red', description: 'Miles de MW de capacidad instalada no pueden inyectar energía.', impact: 4 },
+          { title: 'Oleoductos y gasoductos envejeciendo', description: 'Infraestructura de décadas es propensa a fugas y accidentes.', impact: 4 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 7,
+    emoji: '📡',
+    name: 'Comunicaciones & Internet',
+    tag: 'Telecomunicações · Cloud · Software',
+    components: [
+      {
+        type: 'service',
+        icon: '🤝',
+        title: 'Servicios',
+        label: 'Intangibles',
+        description: 'Telefonía, internet, streaming, cloud, desarrollo software',
+        problemsPreview: ['Brecha digital', 'Privacidad', 'Monopolios'],
+        problems: [
+          { title: 'Brecha digital global persistente', description: 'Mitad de la humanidad carece de acceso a internet de calidad.', impact: 5 },
+          { title: 'Privacidad de datos inexistente', description: 'Datos personales se venden sin consentimiento real ni protección.', impact: 5 },
+          { title: 'Monopolios tecnológicos sin regulación', description: 'Pocas empresas controlan infraestructura crítica de internet.', impact: 5 },
+          { title: 'Ciberseguridad reactiva vs preventiva', description: 'Organizaciones responden a brechas en vez de prevenirlas.', impact: 5 },
+          { title: 'Cloud computing centralizado', description: 'Dependencia de 3 proveedores crea vulnerabilidad sistémica.', impact: 4 }
+        ]
+      },
+      {
+        type: 'input',
+        icon: '🧃',
+        title: 'Insumos',
+        label: 'Consumibles',
+        description: 'Planes datos, suscripciones, licencias software, publicidad digital',
+        problemsPreview: ['Costos datos', 'Suscripciones', 'Licencias'],
+        problems: [
+          { title: 'Planes de datos móviles caros', description: 'En países pobres, 1GB cuesta días de salario, limitando acceso.', impact: 5 },
+          { title: 'Fatiga de suscripciones digitales', description: 'Personas pagan docenas de suscripciones sin uso real.', impact: 3 },
+          { title: 'Licencias de software corporativo abusivas', description: 'Modelos de licenciamiento fuerzan actualizaciones innecesarias.', impact: 4 },
+          { title: 'Publicidad digital invasiva y manipuladora', description: 'Algoritmos explotan psicología para maximizar engagement.', impact: 4 },
+          { title: 'Ancho de banda desperdiciado', description: 'Videos en ultra-alta definición innecesaria saturan redes.', impact: 3 }
+        ]
+      },
+      {
+        type: 'infrastructure',
+        icon: '🏗️',
+        title: 'Infraestructura',
+        label: 'Permanente',
+        description: 'Torres, fibra óptica, satélites, data centers, dispositivos',
+        problemsPreview: ['Torres', 'Data centers', 'E-waste'],
+        problems: [
+          { title: 'Torres de telecomunicaciones sin cobertura rural', description: 'Millones en zonas remotas carecen de señal celular.', impact: 5 },
+          { title: 'Data centers con consumo energético masivo', description: 'Centros de datos consumen 2% de electricidad global.', impact: 5 },
+          { title: 'Cables submarinos vulnerables', description: 'Internet global depende de cables que pueden ser saboteados.', impact: 4 },
+          { title: 'E-waste de dispositivos electrónicos', description: 'Miles de millones de smartphones y computadoras se desechan anualmente.', impact: 5 },
+          { title: 'Satélites generando basura espacial', description: 'Constelaciones de satélites amenazan órbitas con colisiones.', impact: 4 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 8,
+    emoji: '🏦',
+    name: 'Financiero & Seguros',
+    tag: 'Banca · Fintech · Pensões',
+    components: [
+      {
+        type: 'service',
+        icon: '🤝',
+        title: 'Servicios',
+        label: 'Intangibles',
+        description: 'Banca, inversiones, seguros, pensiones, cuidados, remesas',
+        problemsPreview: ['Inclusión', 'Pensiones', 'Remesas'],
+        problems: [
+          { title: 'Exclusión financiera de miles de millones', description: '1.7 mil millones de adultos carecen de cuenta bancaria.', impact: 5 },
+          { title: 'Sistemas de pensiones colapsando', description: 'Envejecimiento poblacional hace insostenibles esquemas actuales.', impact: 5 },
+          { title: 'Remesas con comisiones abusivas', description: 'Migrantes pierden 6-10% enviando dinero a familias.', impact: 5 },
+          { title: 'Seguros excluyendo a quien más los necesita', description: 'Poblaciones de riesgo no pueden pagar primas accesibles.', impact: 5 },
+          { title: 'Cuidado geriátrico inasequible', description: 'Mayoría no puede pagar residencias de calidad para adultos mayores.', impact: 5 }
+        ]
+      },
+      {
+        type: 'input',
+        icon: '🧃',
+        title: 'Insumos',
+        label: 'Consumibles',
+        description: 'Comisiones, primas seguros, asesoría, productos financieros corto plazo',
+        problemsPreview: ['Comisiones', 'Primas', 'Asesoría'],
+        problems: [
+          { title: 'Comisiones bancarias ocultas', description: 'Tarifas complejas hacen imposible comparar costos reales.', impact: 4 },
+          { title: 'Primas de seguro discriminatorias', description: 'Algoritmos perpetúan sesgos contra minorías y pobres.', impact: 5 },
+          { title: 'Asesoría financiera con conflictos de interés', description: 'Asesores reciben comisiones por productos que recomiendan.', impact: 4 },
+          { title: 'Productos financieros intencionalmente complejos', description: 'Instrumentos diseñados para confundir y cobrar más.', impact: 4 },
+          { title: 'Falta transparencia en pensiones', description: 'Ahorradores no saben cómo se invierten sus fondos.', impact: 4 }
+        ]
+      },
+      {
+        type: 'infrastructure',
+        icon: '🏗️',
+        title: 'Infraestructura',
+        label: 'Permanente',
+        description: 'Sucursales, cajeros, sistemas bancarios, centros cuidado, fintech',
+        problemsPreview: ['Sucursales', 'Cajeros', 'Sistemas'],
+        problems: [
+          { title: 'Infraestructura bancaria en declive', description: 'Cierres masivos de sucursales excluyen a población sin acceso digital.', impact: 4 },
+          { title: 'Cajeros automáticos inseguros', description: 'Robo de datos y skimming siguen siendo comunes.', impact: 3 },
+          { title: 'Sistemas bancarios legacy obsoletos', description: 'Bancos operan con código de décadas propenso a fallos.', impact: 4 },
+          { title: 'Centros de cuidado infantil insuficientes', description: 'Falta de guarderías impide participación laboral femenina.', impact: 5 },
+          { title: 'Plataformas fintech sin regulación adecuada', description: 'Innovación financiera corre más rápido que supervisión.', impact: 4 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 9,
+    emoji: '🎭',
+    name: 'Entretenimiento & Turismo',
+    tag: 'Lazer · Hospitalidade · Cultura',
+    components: [
+      {
+        type: 'service',
+        icon: '🤝',
+        title: 'Servicios',
+        label: 'Intangibles',
+        description: 'Hoteles, parques, eventos, agencias viajes, producción audiovisual',
+        problemsPreview: ['Turismo masivo', 'Sostenibilidad', 'Acceso cultura'],
+        problems: [
+          { title: 'Turismo masivo destruyendo destinos', description: 'Lugares icónicos colapsan bajo visitantes sin gestión sostenible.', impact: 5 },
+          { title: 'Eventos culturales elitistas', description: 'Conciertos, teatro y museos inaccesibles para mayoría.', impact: 4 },
+          { title: 'Producción audiovisual sin diversidad', description: 'Hollywood y centros de producción ignoran narrativas globales.', impact: 4 },
+          { title: 'Hoteles insostenibles ambientalmente', description: 'Industria hotelera consume recursos sin compensación.', impact: 4 },
+          { title: 'Gestión deportiva corrupta', description: 'Organizaciones deportivas plagadas de sobornos y opacidad.', impact: 4 }
+        ]
+      },
+      {
+        type: 'input',
+        icon: '🧃',
+        title: 'Insumos',
+        label: 'Consumibles',
+        description: 'Boletos, alimentos, souvenirs, paquetes turísticos, merchandising',
+        problemsPreview: ['Precios eventos', 'Souvenirs', 'Paquetes'],
+        problems: [
+          { title: 'Precios de boletos inflados por reventa', description: 'Bots acaparan entradas revendiéndolas a precios abusivos.', impact: 4 },
+          { title: 'Souvenirs fabricados lejos del destino', description: 'Recuerdos "locales" se producen en masa en otros países.', impact: 3 },
+          { title: 'Paquetes turísticos explotadores', description: 'Tour operadores pagan salarios miserables a trabajadores locales.', impact: 4 },
+          { title: 'Comida en eventos a precios excesivos', description: 'Monopolios en estadios y cines cobran 10x precio normal.', impact: 3 },
+          { title: 'Merchandising deportivo con trabajo infantil', description: 'Camisetas de equipos se producen en condiciones abusivas.', impact: 5 }
+        ]
+      },
+      {
+        type: 'infrastructure',
+        icon: '🏗️',
+        title: 'Infraestructura',
+        label: 'Permanente',
+        description: 'Hoteles, estadios, parques, museos, cines, cruceros, estudios',
+        problemsPreview: ['Estadios', 'Hoteles', 'Museos'],
+        problems: [
+          { title: 'Estadios subutilizados post-eventos', description: 'Sedes olímpicas y de Mundiales quedan abandonadas.', impact: 4 },
+          { title: 'Hoteles sin accesibilidad universal', description: 'Mayoría de hospedajes excluye a personas con discapacidad.', impact: 4 },
+          { title: 'Museos sin digitalización de acervos', description: 'Millones de piezas inaccesibles al estar físicamente localizadas.', impact: 4 },
+          { title: 'Cruceros contaminando océanos', description: 'Industria naviera turística genera contaminación masiva.', impact: 5 },
+          { title: 'Cines sin adaptarse a streaming', description: 'Salas de cine cierran sin modelo de negocio sostenible.', impact: 3 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 10,
+    emoji: '⚖️',
+    name: 'Seguridad & Justicia',
+    tag: 'Ordem pública · Defesa · Justiça',
+    components: [
+      {
+        type: 'service',
+        icon: '🤝',
+        title: 'Servicios',
+        label: 'Intangibles',
+        description: 'Policía, tribunales, prisiones, seguridad privada, servicios legales',
+        problemsPreview: ['Acceso justicia', 'Rehabilitación', 'Ciberseguridad'],
+        problems: [
+          { title: 'Acceso a justicia para pobres inexistente', description: 'Mayoría no puede pagar abogados ni conoce sus derechos.', impact: 5 },
+          { title: 'Sistemas penitenciarios que no rehabilitan', description: 'Prisiones son escuelas del crimen en vez de reintegrar.', impact: 5 },
+          { title: 'Policía sin entrenamiento adecuado', description: 'Fuerzas del orden carecen de formación en derechos humanos.', impact: 5 },
+          { title: 'Ciberseguridad nacional vulnerable', description: 'Gobiernos no protegen infraestructura crítica de ataques.', impact: 5 },
+          { title: 'Justicia lenta que no es justicia', description: 'Casos tardan años generando impunidad y desconfianza.', impact: 5 }
+        ]
+      },
+      {
+        type: 'input',
+        icon: '🧃',
+        title: 'Insumos',
+        label: 'Consumibles',
+        description: 'Municiones, uniformes, material judicial, combustibles, alimentos',
+        problemsPreview: ['Munición', 'Uniformes', 'Alimentos prisiones'],
+        problems: [
+          { title: 'Tráfico de armas sin control', description: 'Munición ilegal fluye libremente alimentando violencia.', impact: 5 },
+          { title: 'Equipamiento policial obsoleto', description: 'Fuerzas del orden carecen de tecnología moderna para actuar.', impact: 4 },
+          { title: 'Alimentos en prisiones infrahumanos', description: 'Reclusos reciben nutrición deficiente violando dignidad.', impact: 5 },
+          { title: 'Material judicial en papel', description: 'Tribunales operan con expedientes físicos causando ineficiencia.', impact: 4 },
+          { title: 'Químicos forenses con cadena custodia débil', description: 'Evidencia se contamina por procesos inadecuados.', impact: 4 }
+        ]
+      },
+      {
+        type: 'infrastructure',
+        icon: '🏗️',
+        title: 'Infraestructura',
+        label: 'Permanente',
+        description: 'Cárceles, tribunales, sistemas vigilancia, vehículos, equipamiento',
+        problemsPreview: ['Prisiones', 'Tribunales', 'Vigilancia'],
+        problems: [
+          { title: 'Prisiones hacinadas y violentas', description: 'Sobrepoblación penitenciaria hace imposible la seguridad.', impact: 5 },
+          { title: 'Tribunales sin digitalización', description: 'Sistemas judiciales operan con procesos del siglo pasado.', impact: 4 },
+          { title: 'Vigilancia masiva sin supervisión', description: 'Cámaras y reconocimiento facial sin protección de privacidad.', impact: 5 },
+          { title: 'Vehículos policiales sin tecnología', description: 'Patrullas carecen de sistemas de comunicación modernos.', impact: 4 },
+          { title: 'Equipamiento militar obsoleto', description: 'Fuerzas armadas operan con tecnología de generaciones pasadas.', impact: 4 }
+        ]
+      }
+    ]
+  }
+];
+
+// ── STATE MANAGEMENT ──
+let selectedSector = null;
+let selectedProblems = [];
+
+// ── RENDER SECTOR BUTTONS ──
+const sectorsQuick = document.getElementById('sectorsQuick');
+sectorsData.forEach(sector => {
+  const btn = document.createElement('button');
+  btn.className = 'sector-quick-btn';
+  btn.innerHTML = `
+    <span class="sector-emoji-small">${sector.emoji}</span>
+    <span>${sector.name}</span>
+  `;
+  btn.onclick = () => selectSector(sector);
+  sectorsQuick.appendChild(btn);
+});
+
+// ── SELECT SECTOR ──
+function selectSector(sector) {
+  selectedSector = sector;
+  
+  // Update button states
+  document.querySelectorAll('.sector-quick-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === sector.id - 1);
+  });
+  
+  // Update header
+  document.getElementById('selectedSectorHeader').classList.add('active');
+  document.getElementById('selectedSectorEmoji').textContent = sector.emoji;
+  document.getElementById('selectedSectorTitle').textContent = sector.name;
+  document.getElementById('selectedSectorTag').textContent = sector.tag;
+  
+  // Render components
+  renderComponents(sector);
+  
+  // Smooth scroll to components
+  setTimeout(() => {
+    document.getElementById('componentsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// ── RENDER COMPONENTS ──
+function renderComponents(sector) {
+  const grid = document.getElementById('componentsGrid');
+  grid.innerHTML = '';
+  grid.classList.add('active');
+  
+  sector.components.forEach(component => {
+    const card = document.createElement('div');
+    card.className = `component-card ${component.type}`;
+    card.innerHTML = `
+      <div class="component-header">
+        <span class="component-icon">${component.icon}</span>
+        <h3 class="component-title">${component.title}</h3>
+        <span class="component-label">${component.label}</span>
+      </div>
+      <p class="component-description">${component.description}</p>
+      <div class="problems-preview">
+        <div class="problems-preview-title">Problemas no resueltos:</div>
+        ${component.problemsPreview.map(p => `<span class="problem-tag">${p}</span>`).join('')}
+      </div>
+    `;
+    card.onclick = () => openProblemsModal(component, sector);
+    grid.appendChild(card);
+  });
+}
+
+// ── OPEN PROBLEMS MODAL ──
+function openProblemsModal(component, sector) {
+  const modal = document.getElementById('problemsModal');
+  modal.className = `problems-modal ${component.type} active`;
+  
+  document.getElementById('modalComponentIcon').textContent = component.icon;
+  document.getElementById('modalComponentTitle').textContent = component.title;
+  document.getElementById('modalComponentSector').textContent = `${sector.emoji} ${sector.name}`;
+  document.getElementById('modalComponentDescription').textContent = component.description;
+  
+  const problemsList = document.getElementById('problemsList');
+  problemsList.innerHTML = '';
+  
+  component.problems.forEach((problem, idx) => {
+    const card = document.createElement('div');
+    card.className = 'problem-card';
+    card.innerHTML = `
+      <h4 class="problem-title">${problem.title}</h4>
+      <p class="problem-description">${problem.description}</p>
+      <div class="problem-impact">
+        <span>Impacto:</span>
+        <div class="impact-indicator">
+          ${[1,2,3,4,5].map(i => `<span class="impact-dot ${i <= problem.impact ? 'filled' : ''}"></span>`).join('')}
+        </div>
+      </div>
+    `;
+    card.onclick = () => selectProblem(problem, component, sector);
+    problemsList.appendChild(card);
+  });
+  
+  document.body.style.overflow = 'hidden';
+}
+
+// ── CLOSE MODAL ──
+function closeModal() {
+  document.getElementById('problemsModal').classList.remove('active');
+  document.body.style.overflow = 'auto';
+}
+
+// ── SELECT PROBLEM ──
+function selectProblem(problem, component, sector) {
+  const selection = {
+    sector: sector.name,
+    sectorEmoji: sector.emoji,
+    component: component.title,
+    componentIcon: component.icon,
+    problem: problem.title
+  };
+  
+  // Check if already selected
+  const exists = selectedProblems.find(p => p.problem === problem.title);
+  if (!exists) {
+    selectedProblems.push(selection);
+    updateSelectionPanel();
+  }
+  
+  closeModal();
+}
+
+// ── UPDATE SELECTION PANEL ──
+function updateSelectionPanel() {
+  const panel = document.getElementById('selectionPanel');
+  const itemsContainer = document.getElementById('selectedItems');
+  
+  if (selectedProblems.length > 0) {
+    panel.classList.add('active');
+    itemsContainer.innerHTML = selectedProblems.map(sel => `
+      <div class="selected-item">
+        <span class="selected-item-icon">${sel.sectorEmoji}</span>
+        <span>${sel.component}: ${sel.problem}</span>
+      </div>
+    `).join('');
+    
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+// ── CONFIRM SELECTION ──
+function confirmSelection() {
+  alert(`¡Excelente! Has seleccionado ${selectedProblems.length} problema(s) para trabajar.\n\nEn el siguiente módulo desarrollarás tu propuesta diferenciada para resolver estos problemas.`);
+}
+
+// Close modal on background click
+document.getElementById('problemsModal').addEventListener('click', (e) => {
+  if (e.target.id === 'problemsModal') {
+    closeModal();
+  }
+});
+</script>
+
+</body>
+</html>
